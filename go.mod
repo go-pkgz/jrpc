@@ -3,7 +3,7 @@ module github.com/go-pkgz/jrpc
 go 1.25.0
 
 require (
-	github.com/go-pkgz/rest v1.24.0
+	github.com/go-pkgz/rest v1.25.0
 	github.com/go-pkgz/routegroup v1.6.3
 	github.com/stretchr/testify v1.12.1
 )
