@@ -91,6 +91,36 @@ func TestClient_CallBadResponse(t *testing.T) {
 	assert.NotNil(t, err)
 }
 
+func TestClient_CallResponseID(t *testing.T) {
+	tbl := []struct {
+		name, resp string
+		wantErr    string
+	}{
+		{name: "matching id", resp: `{"result":"12345","id":1}`},
+		{name: "no id", resp: `{"result":"12345"}`},
+		{name: "zero id", resp: `{"result":"12345","id":0}`},
+		{name: "empty object", resp: `{}`},
+		{name: "null result", resp: `{"result":null,"id":1}`},
+		{name: "other id", resp: `{"result":"12345","id":2}`, wantErr: "response id 2 does not match request id 1 for test"},
+		{name: "null response", resp: `null`, wantErr: "empty response for test"},
+	}
+	for _, tt := range tbl {
+		t.Run(tt.name, func(t *testing.T) {
+			ts := testServer(t, `{"method":"test","params":123,"id":1}`, tt.resp)
+			defer ts.Close()
+			c := Client{API: ts.URL, Client: http.Client{}}
+			resp, err := c.Call("test", 123)
+			if tt.wantErr != "" {
+				assert.EqualError(t, err, tt.wantErr)
+				assert.Nil(t, resp)
+				return
+			}
+			require.NoError(t, err)
+			assert.NotNil(t, resp)
+		})
+	}
+}
+
 func TestClient_CallBadRemote(t *testing.T) {
 	c := Client{API: "http://127.0.0.2", Client: http.Client{Timeout: 10 * time.Millisecond}}
 	_, err := c.Call("test", 123)
