@@ -21,8 +21,6 @@ func Auth(user, password string) Option {
 // A zero field keeps the current value, by default 5s for ReadHeaderTimeout, 10s for WriteTimeout,
 // 5s for IdleTimeout and no CallTimeout. A negative value turns the timeout off.
 func WithTimeouts(timeouts Timeouts) Option {
-
-	// this option sets only server limits values and exclude middlewares limits fields of Limits struct.
 	return func(s *Server) {
 		if timeouts.ReadHeaderTimeout != 0 {
 			s.timeouts.ReadHeaderTimeout = timeouts.ReadHeaderTimeout
@@ -41,8 +39,6 @@ func WithTimeouts(timeouts Timeouts) Option {
 
 // WithLimits sets value for client limit call/sec per client middleware
 func WithLimits(limit float64) Option {
-
-	// this option sets only server limits values and exclude middlewares limits fields of Limits struct.
 	return func(s *Server) {
 		s.limits.clientLimit = limit
 	}

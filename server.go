@@ -58,9 +58,9 @@ type limits struct {
 
 // signaturePayload is the server application info which add to server response headers
 type signaturePayload struct {
-	appName string // server version, injected from main and used for informational headers only
-	author  string // plugin name, injected from main and used for informational headers only
-	version string // custom application server number
+	appName string // application name, used for informational headers only
+	author  string // application author, used for informational headers only
+	version string // application version, used for informational headers only
 }
 
 // ServerFn handler registered for each method with Add or Group.
@@ -273,7 +273,7 @@ type L interface {
 // LoggerFunc type is an adapter to allow the use of ordinary functions as Logger.
 type LoggerFunc func(format string, args ...any)
 
-// Logf calls f(id)
+// Logf calls f(format, args...)
 func (f LoggerFunc) Logf(format string, args ...any) { f(format, args...) }
 
 // NoOpLogger logger does nothing
