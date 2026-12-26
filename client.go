@@ -13,8 +13,8 @@ import (
 type Client struct {
 	API        string      // URL to jrpc server with entrypoint, i.e. http://127.0.0.1:8080/command
 	Client     http.Client // http client injected by user
-	AuthUser   string      // basic auth user name, should match Server.AuthUser, optional
-	AuthPasswd string      // basic auth password, should match Server.AuthPasswd, optional
+	AuthUser   string      // basic auth user name, should match Auth option of the server, optional
+	AuthPasswd string      // basic auth password, should match Auth option of the server, optional
 
 	id atomic.Uint64 // used with atomic to populate unique id to Request.ID
 }
