@@ -270,7 +270,7 @@ type L interface {
 	Logf(format string, args ...any)
 }
 
-// LoggerFunc type is an adapter to allow the use of ordinary functions as Logger.
+// LoggerFunc type is an adapter to allow the use of ordinary functions as L.
 type LoggerFunc func(format string, args ...any)
 
 // Logf calls f(format, args...)
